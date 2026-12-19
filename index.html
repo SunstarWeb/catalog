@@ -1,0 +1,143 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunstar Industries Inc. - Seasonal Home Decor Collection</title>
+    <link rel="icon" type="image/x-icon" href="assets/images/Sunstar-Icon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --sunstar-red: #d9534f; --sunstar-blue: #0d6efd; }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        
+        /* Hero Section Styling (封面圖) */
+        .hero-section {
+            /* ⚠️ Assumes image is EXACTLY at: /assets/cover.jpg */
+            background-color: #1a1a1a; 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('assets/cover.jpg') no-repeat center center;
+            background-size: cover;
+            height: 85vh; /* Occupies 85% of screen height */
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+            text-align: center;
+        }
+        .hero-title { font-size: 4.5rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px 5px rgba(0,0,0,0.8); }
+        .btn-sunstar { background-color: var(--sunstar-red); color: white; border-radius: 0; padding: 15px 40px; font-weight: bold; text-transform: uppercase; text-decoration: none; }
+        .btn-sunstar:hover { background-color: #c9302c; color: white; }
+
+        /* ✅ 重點：精簡、Fit In 250x250 的類別卡片 */
+        .featured-category-card { 
+            border: none; 
+            border-radius: 0; 
+            transition: 0.3s; 
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            background: #fff;
+            height: 100%;
+        }
+        .featured-category-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.12); }
+        
+        /* 🚩 核心修改：固定高度容器 (Fit in 250px範圍)
+           這裡我們統一高度，確保卡片大小一致，且圖片完整呈現。
+        */
+        .category-img-container { 
+            height: 250px; /* 固定高度 */
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #fff; /* 白色背景 */
+            padding: 15px; /* 留白 */
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .category-img { 
+            max-height: 100%; /* 完整縮放 */
+            max-width: 100%; 
+            object-fit: contain; /* 核心修改：完整顯示，不裁切 */
+        }
+        .category-title { font-weight: 800; letter-spacing: 1px; color: #212529; font-size: 1rem; }
+        .browse-text { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--sunstar-red); }
+    </style>
+</head>
+<body>
+
+{% include navbar.html %}
+
+<header class="hero-section">
+    <div class="container">
+        <h1 class="hero-title mb-4">Seasonal<br>Home Decor</h1>
+        <p class="lead mb-5 text-white-50">Explore our professional-grade holiday props, animatronics, and static decorations for your retail shop.</p>
+        <a href="categories.html" class="btn btn-sunstar btn-lg">Browse All Collections</a>
+    </div>
+</header>
+
+<section id="catalog-section" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <h2 class="text-center mb-5 font-weight-bold text-uppercase" style="letter-spacing: 2px;">Featured Collections</h2>
+        
+        <div class="row g-4 justify-content-center">
+            
+            <div class="col-sm-6 col-md-4 col-xl-3 product-item">
+                <div class="card featured-category-card" onclick="location.href='catalog.html?cat=SKEL'">
+                    <div class="category-img-container">
+                        <img src="assets/categories/SKEL.jpg" 
+                             class="category-img" 
+                             alt="Skeleton"
+                             onerror="this.src='https://via.placeholder.com/300x300?text=SKEL'">
+                    </div>
+                    
+                    <div class="card-body text-center py-4">
+                        <h5 class="category-title text-uppercase mb-0">Skeleton</h5>
+                        <div class="browse-text mt-3">Browse Items &rarr;</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-xl-3 product-item">
+                <div class="card featured-category-card" onclick="location.href='catalog.html?cat=SPIDER'">
+                    <div class="category-img-container">
+                        <img src="assets/categories/SPIDER.jpg" 
+                             class="category-img" 
+                             alt="Spider"
+                             onerror="this.src='https://via.placeholder.com/300x300?text=SPIDER'">
+                    </div>
+                    <div class="card-body text-center py-4">
+                        <h5 class="category-title text-uppercase mb-0">Spider</h5>
+                        <div class="browse-text mt-3">Browse Items &rarr;</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-xl-3 product-item">
+                <div class="card featured-category-card" onclick="location.href='catalog.html?cat=SHANG-STAT'">
+                    <div class="category-img-container">
+                        <img src="assets/categories/SHANG-STAT.jpg" 
+                             class="category-img" 
+                             alt="Hanging Decor"
+                             onerror="this.src='https://via.placeholder.com/300x300?text=SHANG-STAT'">
+                    </div>
+                    <div class="card-body text-center py-4">
+                        <h5 class="category-title text-uppercase mb-0">Small Static Hanging</h5>
+                        <div class="browse-text mt-3">Browse Items &rarr;</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="py-5 bg-dark text-white-50 text-center">
+    <div class="container">
+        <p class="mb-1 fw-bold">Sunstar Industries Inc.</p>
+        <p class="mb-0 small">Wholesale Only • Fullerton, CA</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
