@@ -6,8 +6,8 @@ catalog
 Put one video per item in `assets/videos/`, named by item number:
 
 ```
-assets/videos/67105.mp4   the video
-assets/videos/67105.jpg   poster frame shown as the thumbnail (optional)
+assets/videos/67105.mp4              the video
+assets/videos/67105_vid_poster.jpg   poster frame shown as the thumbnail (optional)
 ```
 
 When the site builds, `catalog.html` checks this folder. Items that have
@@ -30,7 +30,7 @@ python tools/make_videos.py "D:/Prod Videos"
 ```
 
 The item number is read from the start of each file name, so
-`67105 (FL26188S).mov` becomes `assets/videos/67105.mp4` and `67105.jpg`.
+`67105 (FL26188S).mov` becomes `assets/videos/67105.mp4` and `67105_vid_poster.jpg`.
 Output is 720p H.264 with `+faststart`, so playback starts before the whole
 file downloads. Already-converted items are skipped; add `--force` to redo
 them, or `--crf 28` for smaller files.

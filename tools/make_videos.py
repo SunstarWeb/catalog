@@ -4,7 +4,7 @@ Compress product videos for the catalog and make a poster image for each.
 
 For every video in SOURCE_DIR this writes:
     assets/videos/{item}.mp4   720p H.264 + AAC, +faststart (plays while downloading)
-    assets/videos/{item}.jpg   small poster frame used as the thumbnail on catalog.html
+    assets/videos/{item}_vid_poster.jpg  small poster frame used as the thumbnail on catalog.html
 
 The item number is taken from the start of the file name, so all of these work:
     67105.mov
@@ -137,7 +137,7 @@ def main():
         seen[item.lower()] = src.name
 
         dst = args.out / f"{item}.mp4"
-        poster = args.out / f"{item}.jpg"
+        poster = args.out / f"{item}_vid_poster.jpg"
         if dst.exists() and poster.exists() and not args.force \
                 and dst.stat().st_mtime >= src.stat().st_mtime:
             print(f"OK    {item}: already done (use --force to redo)")

@@ -90,7 +90,7 @@ layout: null
         {% for item in site.data.products %}
   {% assign product_id = item.Item | default: item[0] | strip %}
   {% capture video_path %}/assets/videos/{{ product_id }}.mp4{% endcapture %}
-  {% capture poster_path %}/assets/videos/{{ product_id }}.jpg{% endcapture %}
+  {% capture poster_path %}/assets/videos/{{ product_id }}_vid_poster.jpg{% endcapture %}
 
   <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-category="{{ item.GroupCode }}" data-desc="{{ item.GroupDesc }}">
       <div class="card product-card">
@@ -111,7 +111,7 @@ layout: null
                       data-title="#{{ product_id }} {{ item.Description | escape }}"
                       aria-label="Play video">
                   {% if poster_paths contains poster_path %}
-                  <img src="assets/videos/{{ product_id }}.jpg" alt="" loading="lazy">
+                  <img src="assets/videos/{{ product_id }}_vid_poster.jpg" alt="" loading="lazy">
                   {% else %}
                   <video src="assets/videos/{{ product_id }}.mp4#t=0.5" preload="metadata" muted playsinline></video>
                   {% endif %}
