@@ -30,6 +30,30 @@ layout: null
         }
         .product-img { max-height: 100%; max-width: 100%; object-fit: contain; }
 
+        /* 產品影片縮圖：只有 assets/videos/{item}.mp4 存在時才會輸出 */
+        .product-img-container { position: relative; }
+        .video-thumb {
+            position: absolute; right: 8px; bottom: 8px;
+            width: 96px; height: 72px; padding: 0;
+            border: 2px solid #fff; border-radius: 4px; overflow: hidden;
+            background: #000; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            transition: transform 0.15s;
+        }
+        .video-thumb:hover, .video-thumb:focus-visible { transform: scale(1.06); }
+        .video-thumb img, .video-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+        .video-thumb .play-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(0,0,0,0.6); border: 2px solid #fff;
+        }
+        .video-thumb .play-icon::after {
+            content: ""; position: absolute; top: 50%; left: 55%; transform: translate(-50%, -50%);
+            border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff;
+        }
+        #videoModal .modal-body { background: #000; }
+        #videoModal video { width: 100%; max-height: 75vh; display: block; background: #000; }
+
         /* 標籤樣式 */
         .badge-status { position: absolute; top: 12px; right: 12px; padding: 5px 12px; font-weight: 700; z-index: 10; font-size: 0.75rem; }
         .badge-new { background-color: var(--sunstar-red); color: white; }
@@ -54,9 +78,19 @@ layout: null
 </div>
 
 <div class="container mb-5">
+    {% comment %}
+      編譯時先列出 assets/videos 裡所有的 mp4 和 poster jpg（只跑一次），
+      迴圈裡再用 contains 比對，不用每個 item 都掃一次 static_files。
+    {% endcomment %}
+    {% assign video_files = site.static_files | where_exp: "f", "f.path contains '/assets/videos/'" %}
+    {% assign video_paths = video_files | where: "extname", ".mp4" | map: "path" %}
+    {% assign poster_paths = video_files | where: "extname", ".jpg" | map: "path" %}
+
     <div class="row g-4" id="product-grid">
         {% for item in site.data.products %}
-  {% assign product_id = item.Item | default: item[0] %}
+  {% assign product_id = item.Item | default: item[0] | strip %}
+  {% capture video_path %}/assets/videos/{{ product_id }}.mp4{% endcapture %}
+  {% capture poster_path %}/assets/videos/{{ product_id }}_vid_poster.jpg{% endcapture %}
 
   <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-category="{{ item.GroupCode }}" data-desc="{{ item.GroupDesc }}">
       <div class="card product-card">
@@ -71,6 +105,19 @@ layout: null
                    class="product-img" 
                    alt="{{ item.Description }}"
                    onerror="this.src='https://via.placeholder.com/400x400?text=Missing+ID+{{ product_id }}'">
+              {% if video_paths contains video_path %}
+              <button type="button" class="video-thumb"
+                      data-video="assets/videos/{{ product_id }}.mp4"
+                      data-title="#{{ product_id }} {{ item.Description | escape }}"
+                      aria-label="Play video">
+                  {% if poster_paths contains poster_path %}
+                  <img src="assets/videos/{{ product_id }}_vid_poster.jpg" alt="" loading="lazy">
+                  {% else %}
+                  <video src="assets/videos/{{ product_id }}.mp4#t=0.5" preload="metadata" muted playsinline></video>
+                  {% endif %}
+                  <span class="play-icon"></span>
+              </button>
+              {% endif %}
           </div>
           
           <div class="card-body d-flex flex-column">
@@ -101,6 +148,49 @@ layout: null
         <a href="categories.html" class="btn btn-dark px-5">← Back to All Categories</a>
     </div>
 </div>
+
+<!-- 產品影片 modal：整頁共用一個，點縮圖時才載入影片 -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title fw-bold" id="videoModalTitle"></h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <video id="videoModalPlayer" controls playsinline preload="none"></video>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const modalEl = document.getElementById('videoModal');
+        const player = document.getElementById('videoModalPlayer');
+        const titleEl = document.getElementById('videoModalTitle');
+        const videoModal = new bootstrap.Modal(modalEl);
+
+        document.querySelectorAll('.video-thumb').forEach(btn => {
+            btn.addEventListener('click', () => {
+                titleEl.textContent = btn.dataset.title || '';
+                player.src = btn.dataset.video;
+                videoModal.show();
+            });
+        });
+
+        // modal 打開後才播放；關掉時停止並清掉 src，不再繼續下載
+        modalEl.addEventListener('shown.bs.modal', () => {
+            player.play().catch(() => {});
+        });
+        modalEl.addEventListener('hidden.bs.modal', () => {
+            player.pause();
+            player.removeAttribute('src');
+            player.load();
+        });
+    })();
+</script>
 
 <script>
     const urlParams = new URLSearchParams(window.location.search);
